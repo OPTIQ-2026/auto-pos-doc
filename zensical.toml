@@ -1,18 +1,23 @@
 [project]
-site_url = "https://www.example.com/"
-site_name = "Documentation"
-# site_description = "Your project description"
-# site_author = "Your name"
+site_url = "https://optiq-2026.github.io/auto-pos-doc/"
+site_name = "Auto-pos"
+site_description = "Auto-positionnement d'une fibre optique"
 
-# copyright = "Copyright &copy; 2026 Your name"
-
-# repo_url = "https://github.com/user/repo"
-# repo_name = "user/repo"
-# edit_uri = "edit/main/docs/"
+repo_url = "https://github.com/OPTIQ-2026/auto-pos"
+repo_name = "OPTIQ-2026/auto-pos"
 
 nav = [
-  { "Get started" = "index.md" },
-  { "Markdown in 5min" = "markdown.md" },
+  { "Accueil" = "index.md" },
+  { "Mémoire partagée (SHM)" = "shm.md" },
+  { "Caméra" = "camera.md" },
+  { "Filtrage" = [
+    "filtrage/index.md",
+    { "filtrage.py" = "filtrage/filtrage.md" },
+    { "etalonnage.py" = "filtrage/etalonnage.md" },
+  ] },
+  { "Platines Zaber" = "platines.md" },
+  { "Interface" = "interface.md" },
+  { "Prototypes" = "prototypes.md" },
 ]
 
 # extra_css = ["stylesheets/extra.css"]
@@ -22,7 +27,7 @@ nav = [
 # variant = "classic"
 # custom_dir = "overrides"
 # favicon = "images/favicon.png"
-language = "en"
+language = "fr"
 features = [
   "announce.dismiss",
   # "content.action.edit",
@@ -108,7 +113,9 @@ pymdownx.keys = {}
 pymdownx.magiclink = {}
 pymdownx.mark = {}
 pymdownx.smartsymbols = {}
-# pymdownx.snippets.base_path = "includes"
+# le code est lu dans le dépôt auto-pos, cloné à côté de celui-ci (../auto-pos)
+pymdownx.snippets.base_path = ["../auto-pos"]
+pymdownx.snippets.check_paths = true
 pymdownx.superfences.custom_fences = [
   { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
 ]
@@ -116,3 +123,24 @@ pymdownx.tabbed.alternate_style = true
 pymdownx.tabbed.combine_header_slug = true
 pymdownx.tasklist.custom_checkbox = true
 pymdownx.tilde = {}
+
+# Doc du code générée depuis les docstrings (mêmes réglages que filtrage/zensical.toml)
+[project.plugins.mkdocstrings.handlers.python]
+paths = [
+  "../auto-pos",
+  "../auto-pos/content/sources",
+  "../auto-pos/content/sources/camera",
+  "../auto-pos/content/sources/filtrage",
+  "../auto-pos/content/sources/interface",
+  "../auto-pos/projects",
+]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+docstring_style = "google"      # sections Args:, Returns:, Raises:, Attributes:
+docstring_options = { returns_named_value = false, returns_multiple_items = false }
+members_order = "source"        # même ordre que dans le fichier
+show_source = true              # bouton pour voir le code de chaque fonction
+show_signature_annotations = true
+separate_signature = true
+show_root_heading = true
+heading_level = 2

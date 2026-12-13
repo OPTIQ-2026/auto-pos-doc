@@ -1,0 +1,1 @@
+--8<-- "content/sources/filtrage/docs/filtrage.md"
