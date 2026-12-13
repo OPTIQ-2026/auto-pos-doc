@@ -2,6 +2,8 @@
 icon: lucide/home
 ---
 
+**URL site Documentation** : https://optiq-2026.github.io/auto-pos-doc/
+
 # Auto positionnement d'une fibre optique
 
 L'expérience consiste à utiliser un laser femto pour graver, principalement dans du verre (plaquette posée ou fibre tendue), ce qui permet de modifier ses propriétés. On s'inspire de l'expérience de Xiao et al. (Opt. Lett. 47, 758, 2022). Une des étapes à réaliser est le déplacement de cette fibre via un moteur planaire (platine Zaber), et le contrôle visuel via une caméra de type IDS. 
@@ -32,7 +34,6 @@ Améliorations possibles :
 | `content/sources/filtrage` | Mesure de la fibre sur l'image, étalonnage | [Filtrage](filtrage/index.md) |
 | `content/sources/stepper` | Platines Zaber | [Platines](platines.md) |
 | `content/sources/interface` | Interface NiceGUI et asservissement | [Interface](interface.md) |
-| `projects` | Premiers essais : PID, simulation | [Prototypes](prototypes.md) |
 
 ## Installation
 
