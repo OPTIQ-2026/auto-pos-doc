@@ -18,9 +18,13 @@ Dans le temps imparti, nous avons obtenu des résultats encourageants pour un pr
 
 ## Qu’est-ce qu’un réseau de neurones ?
 
-Un réseau de neurones est un modèle composé de plusieurs couches de petites unités de calcul. Dans notre cas, deux couches de **24 puis 8 neurones** combinent **150 valeurs de luminosité** pour estimer une seule valeur : la hauteur **y** du cœur. Pendant l’entraînement, le réseau compare ses estimations aux positions de référence et ajuste ses paramètres, les **poids**, pour réduire l’erreur. En prédiction, ces poids restent fixes.
+Un réseau de neurones est un modèle composé de plusieurs couches de petites unités de calcul. Dans notre cas, deux couches de **24 puis 8 neurones** combinent **150 valeurs de luminosité** pour estimer une seule valeur : la hauteur **y** du cœur.
 
-![Une image de fibre devient un profil, que le réseau transforme en une position. En entraînement, la comparaison avec une référence permet d’ajuster les poids.](images/schema_reseau_fibre.png)
+### Comment le réseau repère le cœur
+
+![Les quatre étapes : image de la fibre, profil de luminosité, réseau de neurones et position prédite.](images/schema_reseau_fibre.png)
+
+Pendant l’entraînement, le réseau apprend en comparant sa prédiction à une position de référence. Il ajuste ses **poids** pour réduire l’écart. Une fois le modèle entraîné, les poids restent fixes : le réseau les réutilise pour prédire la position du cœur sur une nouvelle image.
 
 ## Comment les fichiers sont-ils reliés ?
 
@@ -106,9 +110,17 @@ Pour tester de nouveaux poids sans changer le modèle par défaut :
 python .\predire.py ".\images_test\capture.png" --modele ".\resultats_candidat\modele_fibre.npz"
 ```
 
-L’origine de `y` est en haut de l’image. Avec l’option `--reference`, le script affiche également l’écart `Δy = y_prédit − y_référence`, positif vers le bas. Une conversion en micromètres demande un étalonnage du montage.
+L’origine de `y` est en haut de l’image. Avec l’option `--reference`, le réseau estime la hauteur du cœur sur les deux images et affiche l’écart entre ces deux prédictions, en pixels. Un écart positif indique que le cœur est estimé plus bas dans l’image testée. Une conversion en micromètres demande un étalonnage du montage.
 
 ### Utiliser le réseau en direct
+
+Avec la caméra IDS et la configuration SHM actuelle, lance depuis la racine d’`auto-pos` :
+
+```powershell
+python .\main.py camera main_interface_new reseau
+```
+
+Dans l’interface, sélectionne **Réseau** pour activer la prédiction.
 
 | Fichier | Rôle |
 | --- | --- |
