@@ -71,29 +71,43 @@ L’écart absolu moyen est la moyenne des valeurs `|y_prédit − y_référence
 | `resultats/modele_fibre.npz` | Contient les poids appris, leurs biais et les paramètres de remise à l’échelle. |
 | `resultats/Predictions.csv`, `Courbe_validation.csv`, `Resultats.json` | Prédictions par trame, évolution de l’erreur de validation et bilan final. |
 
-### Réentraîner avec les données déjà disponibles
+### Avant de commencer
 
-**Si `donnees.npz` est déjà présent, passe directement à l’entraînement.** Tu n’as besoin ni des vidéos, ni de FFmpeg, ni de lancer `preparer.py`. Une fois les dépendances du projet installées, ouvre PowerShell à la racine d’`auto-pos` :
+Si `donnees.npz` est déjà disponible et que tu veux réentraîner sur les mêmes exemples, passe directement à l’étape 2. Si tu veux seulement tester une image avec le modèle déjà entraîné, va à la section « Prédiction ».
+
+Pour les commandes ci-dessous, ouvre PowerShell à la racine d’`auto-pos`, puis entre dans le dossier qui contient les scripts :
 
 ```powershell
 cd .\content\sources\Reseau\Entrainement
+```
+
+### Étape 1 : reconstruire les données à partir des vidéos
+
+Cette étape n’est nécessaire que si tu veux créer un fichier de données à partir de vidéos et de leur suivi. `preparer.py` associe le profil de luminosité de chaque trame à la hauteur du cœur déjà indiquée dans le CSV. Il ne repère pas le cœur et n’entraîne pas le réseau.
+
+Pour utiliser deux nouveaux extraits à la place de V1 et V2 :
+
+1. Enregistre le suivi au même format que `Suivi.csv`, par exemple sous le nom `Suivi_nouveau.csv`. Il faut une ligne par trame : d’abord celles du premier extrait (`video=1`), puis celles du second (`video=2`). La numérotation des trames repart à 1 pour chaque extrait. Si la position du cœur n’est pas exploitable, laisse sa case vide.
+2. Vérifie que FFmpeg est disponible avec `ffmpeg -version`. Dans la commande suivante, indique le nom de ton CSV, puis le chemin du premier extrait et celui du second. Les vidéos n’ont pas besoin de s’appeler V1 ou V2 : c’est leur ordre dans la commande qui compte.
+
+```powershell
+python .\preparer.py .\Suivi_nouveau.csv "C:\Videos\extrait_1.mp4" "C:\Videos\extrait_2.mp4" --sortie .\donnees_nouvelles.npz
+```
+
+Le script crée `donnees_nouvelles.npz` sans modifier `donnees.npz`. Passe ensuite à l’étape 2 en indiquant le nom de ce nouveau fichier. Cette commande construit un jeu séparé : elle n’ajoute pas automatiquement une troisième vidéo aux anciennes données.
+
+### Étape 2 : entraîner le réseau
+
+Pour réentraîner sur le jeu déjà fourni :
+
+```powershell
 python .\entrainer.py --donnees .\donnees.npz --sortie .\resultats_candidat
 ```
 
-Le nouveau fichier de poids est enregistré dans `resultats_candidat/modele_fibre.npz`. Celui déjà utilisé par le projet reste dans `resultats/` et n’est pas remplacé.
+- `--donnees` indique le fichier d’exemples que le réseau va utiliser. Si tu viens de faire l’étape 1, remplace `donnees.npz` par `donnees_nouvelles.npz`.
+- `--sortie` indique où enregistrer le nouveau `modele_fibre.npz`. Le dossier `resultats_candidat/` permet de garder les poids actuels dans `resultats/` pour comparer les deux modèles.
 
-### Reconstruire les données à partir des vidéos
-
-Cette étape sert seulement à recréer un fichier de données. Elle **n’entraîne pas** le réseau.
-
-1. Réunis les extraits V1 et V2 et le CSV qui leur correspond. Le CSV doit contenir une ligne par trame, dans l’ordre des vidéos, avec le numéro de trame et la hauteur du cœur en pixels si elle est connue. Laisse la position vide si elle n’est pas exploitable.
-2. Vérifie que FFmpeg est disponible avec `ffmpeg -version`. Dans le dossier `Entrainement/`, lance la commande ci-dessous. Remplace les chemins proposés par ceux de tes extraits : d’abord V1, ensuite V2.
-
-```powershell
-python .\preparer.py .\Suivi.csv "C:\chemin\V1.mp4" "C:\chemin\V2.mp4" --sortie .\donnees_reconstruites.npz
-```
-
-`preparer.py` extrait le profil de luminosité de chaque trame et y associe la position déjà notée dans le CSV. Le résultat est `donnees_reconstruites.npz` : pour l’utiliser, remplace `donnees.npz` par ce nom dans la commande d’entraînement ci-dessus.
+Dans la version actuelle, `entrainer.py` apprend avec les trames annotées de V1 avant 18 s, choisit les poids avec celles de V1 à partir de 20 s et utilise des trames de V2 pour le test. Si les nouveaux extraits ne permettent pas cette répartition, il faut adapter ce découpage dans `entrainer.py` avant de lancer l’entraînement.
 
 ### Ajouter ses propres images
 
