@@ -94,7 +94,7 @@ Pour utiliser deux nouveaux extraits à la place de V1 et V2 :
 python .\preparer.py .\Suivi_nouveau.csv "C:\Videos\extrait_1.mp4" "C:\Videos\extrait_2.mp4" --sortie .\donnees_nouvelles.npz
 ```
 
-Le script crée `donnees_nouvelles.npz` sans modifier `donnees.npz`. On passe ensuite à l’étape 2 en utilisant `donnees_nouvelles.npz`. Cette commande construit un jeu séparé : elle n’ajoute pas automatiquement une troisième vidéo aux anciennes données.
+Le script crée `donnees_nouvelles.npz` sans modifier `donnees.npz`. On passe ensuite à l’étape 2 en utilisant `donnees_nouvelles.npz`.
 
 ### Étape 2 : entraîner le réseau
 
@@ -107,7 +107,23 @@ python .\entrainer.py --donnees .\donnees.npz --sortie .\resultats_candidat
 - `--donnees` indique le fichier d’exemples que le réseau va utiliser. Si on utilise les exemples préparés à l’étape 1, remplacer `donnees.npz` par `donnees_nouvelles.npz` dans la commande.
 - `--sortie` indique où enregistrer le nouveau `modele_fibre.npz`. Le dossier `resultats_candidat/` permet de garder les poids actuels dans `resultats/` pour comparer les deux modèles.
 
-Dans la version actuelle, `entrainer.py` apprend avec les trames annotées de V1 avant 18 s, choisit les poids avec celles de V1 à partir de 20 s et utilise des trames de V2 pour le test. Si les nouveaux extraits ne permettent pas cette répartition, il faut adapter ce découpage dans `entrainer.py` avant de lancer l’entraînement.
+Dans la version actuelle, `entrainer.py` répartit les trames de V1 et V2 en trois groupes :
+
+- **Entraînement (V1, avant 18 s)** : le réseau ajuste ses poids à partir de ces trames.
+- **Validation (V1, à partir de 20 s)** : on retient la version des poids qui donne le plus faible écart sur ces trames, sans les utiliser pour l’apprentissage.
+- **Test final (V2)** : on compare les prédictions du modèle retenu aux positions indiquées par le suivi, sans modifier les poids.
+
+Si on utilise de nouveaux extraits et que ce découpage ne convient plus, adapter les conditions `train` (ligne 28), `valid` (ligne 29) et `test` (ligne 32) dans [`entrainer.py`](https://github.com/OPTIQ-2026/auto-pos/blob/main/content/sources/Reseau/Entrainement/entrainer.py#L28-L32) avant de lancer l’entraînement.
+
+```python
+train=(vid==1)&(t<18)&known
+valid=(vid==1)&(t>=20)&known
+test=(vid==2)&(abs(t-2.8)>1.00001)&known
+```
+
+`vid` désigne le numéro de l’extrait, `t` le temps en secondes et `known` indique qu’une position du cœur est disponible dans le suivi. Pour V2, on laisse de côté les trames à environ une seconde de part et d’autre du repère manuel, placé à 2,8 s dans l’extrait d’origine.
+
+Ce découpage a été choisi pour les extraits d’origine. Si les nouveaux extraits ne permettent pas cette répartition, il faudra adapter le découpage dans `entrainer.py` avant de lancer l’entraînement.
 
 ### Ajouter ses propres images
 
@@ -158,7 +174,7 @@ L’origine de `y` est en haut de l’image. Avec l’option `--reference`, le r
 | `predire_temps_reel.py` | Lit la dernière trame disponible quand le réseau est activé, estime le cœur et publie le résultat. Il n’ouvre pas la caméra et ne pilote pas la platine. |
 | `reseau_to_shm_header.py` | Définit les échanges en mémoire partagée (SHM). Le réseau lit `camera_frame`, `frame_id`, `predict_active` et écrit uniquement `prediction_fibre`. |
 
-En direct, le réseau indique la hauteur estimée du cœur en pixels et le numéro de l’image correspondante. Il enregistre aussi les heures de capture et de calcul, si elles sont disponibles. Si le calcul ne peut pas aboutir, par exemple si l’image n’a pas les dimensions attendues, le programme indique la cause au lieu de renvoyer une position.
+ En direct, le réseau estime la hauteur du cœur en pixels sur la dernière trame disponible du flux vidéo. Le résultat est associé au numéro de cette trame. Il enregistre aussi les heures de capture et de calcul, si elles sont disponibles. Si le calcul ne peut pas aboutir, par exemple si l’image n’a pas les dimensions attendues, le programme indique la cause au lieu de renvoyer une position.
 
 Pour utiliser un modèle réentraîné, fermer la session, faire une copie des poids actuels, remplacer le fichier `modele_fibre.npz`, puis relancer la session.
 
