@@ -4,13 +4,13 @@ icon: lucide/monitor
 
 # Interface
 
-# Système automatisé de détection et de positionnement d'une fibre optique
-
 ## 1. Présentation générale
 
 ### 1.1. Contexte et objectif
 
-Cette section met en valeur le dispositif développé assurer le positionnement automatique d'une fibre optique à partir de son observation par caméra. Il repose sur l'association d'un système d'acquisition d'images, d'un algorithme de traitement d'image, d'une platine de translation motorisée et d'un système de commande en boucle fermée.
+Cette section met en valeur le dispositif développé pour assurer le positionnement automatique d'une fibre optique à partir de son observation par caméra. Il repose sur l'association d'un système d'acquisition d'images, d'un algorithme de traitement d'image, d'une platine de translation motorisée et d'un système de commande en boucle fermée.
+
+(photos/fibre_interface.png)
 
 L'objectif principal est de déterminer la position transversale de la fibre dans le champ de vision de la caméra, puis de corriger son déplacement afin de faire coïncider son centre géométrique, ou celui de son cœur, avec le centre de l'image.
 
@@ -116,26 +116,6 @@ La visualisation permet notamment d'observer :
 - les oscillations éventuelles ;
 - la stabilité de la position finale ;
 - l'évolution de la position mécanique pendant le centrage.
-
-Une statistique de l'erreur sur les dernières mesures est également calculée sous la forme :
-
-\[
-\overline e=
-\frac{1}{N}\sum_{i=1}^{N}e_i
-\]
-
-et :
-
-\[
-\sigma_e=
-\sqrt{
-\frac{1}{N}\sum_{i=1}^{N}
-(e_i-\overline e)^2
-}
-\]
-
-Elle permet d'apprécier l'erreur moyenne et sa dispersion sur la fenêtre temporelle considérée.
-
 ---
 
 ## 4. Sécurité et gestion des erreurs
