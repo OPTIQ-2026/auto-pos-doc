@@ -16,6 +16,7 @@ nav = [
     { "etalonnage.py" = "filtrage/etalonnage.md" },
   ] },
   { "Platines Zaber" = "platines.md" },
+  { "Réseau de neurones" = "Reseau/reseau_fibre.md" },
   { "Interface" = "interface.md" },
 ]
 
