@@ -25,7 +25,11 @@ nav = [
   { "Platines Zaber" = "platines.md" },
   { "Réseau de neurones" = "Reseau/reseau_fibre.md" },
   { "Interface" = "interface.md" },
-
+  { "Interface réseau" = [
+    { "Interface principale" = "Interface_Reseau/main_interface.md" },
+    { "Capture" = "Interface_Reseau/capture.md" },
+    { "Échanges SHM" = "Interface_Reseau/interface_to_shm_header.md" },
+] },
   { "Bilan" = "shm/bilan.md" },
 ]
 
