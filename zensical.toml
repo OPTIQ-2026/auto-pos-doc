@@ -8,7 +8,15 @@ repo_name = "OPTIQ-2026/auto-pos"
 
 nav = [
   { "Accueil" = "index.md" },
-  { "Mémoire partagée (SHM)" = "shm.md" },
+  { "Architecture prévue" = "shm/architecture_cible.md" },
+  { "Architecture prévue" = [
+        { "Architecture" = "shm/architecture_cible.md" },
+        { "Usage de main.py" = "shm/main_documentation.md" },
+    ]},
+  { "Mémoire partagée (SHM)" = [
+        { "SHM documentation" = "shm/shm_documentation.md" },
+        { "SHM interface" = "shm/shm_interface.md" },
+    ]},
   { "Caméra" = "camera.md" },
   { "Filtrage" = [
     "filtrage/index.md",
@@ -18,6 +26,8 @@ nav = [
   { "Platines Zaber" = "platines.md" },
   { "Réseau de neurones" = "Reseau/reseau_fibre.md" },
   { "Interface" = "interface.md" },
+
+  { "Bilan" = "shm/bilan.md" },
 ]
 
 extra_css = ["stylesheets/extra.css"]
