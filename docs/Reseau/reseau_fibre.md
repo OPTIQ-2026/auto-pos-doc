@@ -73,9 +73,9 @@ L’écart absolu moyen est la moyenne des valeurs `|y_prédit − y_référence
 
 ### Avant de commencer
 
-Si `donnees.npz` est déjà disponible et que tu veux réentraîner sur les mêmes exemples, passe directement à l’étape 2. Si tu veux seulement tester une image avec le modèle déjà entraîné, va à la section « Prédiction ».
+Si `donnees.npz` est déjà disponible et qu’on souhaite réentraîner le réseau sur les mêmes exemples, on passe directement à l’étape 2. Si on souhaite seulement tester une image avec le modèle déjà entraîné, on passe à la section « Prédiction ».
 
-Pour les commandes ci-dessous, ouvre PowerShell à la racine d’`auto-pos`, puis entre dans le dossier qui contient les scripts :
+Pour exécuter les commandes ci-dessous, ouvrir PowerShell à la racine d’`auto-pos`, puis se placer dans le dossier qui contient les scripts :
 
 ```powershell
 cd .\content\sources\Reseau\Entrainement
@@ -83,18 +83,18 @@ cd .\content\sources\Reseau\Entrainement
 
 ### Étape 1 : reconstruire les données à partir des vidéos
 
-Cette étape n’est nécessaire que si tu veux créer un fichier de données à partir de vidéos et de leur suivi. `preparer.py` associe le profil de luminosité de chaque trame à la hauteur du cœur déjà indiquée dans le CSV. Il ne repère pas le cœur et n’entraîne pas le réseau.
+Cette étape n’est nécessaire que si on souhaite créer un fichier de données à partir de vidéos et de leur suivi. `preparer.py` utilise FFmpeg pour lire les vidéos trame par trame. Le script calcule le profil de luminosité de chaque trame et l’associe à la hauteur du cœur indiquée dans le CSV, lorsqu’elle est disponible. Il ne repère pas le cœur et n’entraîne pas le réseau.
 
 Pour utiliser deux nouveaux extraits à la place de V1 et V2 :
 
-1. Enregistre le suivi au même format que `Suivi.csv`, par exemple sous le nom `Suivi_nouveau.csv`. Il faut une ligne par trame : d’abord celles du premier extrait (`video=1`), puis celles du second (`video=2`). La numérotation des trames repart à 1 pour chaque extrait. Si la position du cœur n’est pas exploitable, laisse sa case vide.
-2. Vérifie que FFmpeg est disponible avec `ffmpeg -version`. Dans la commande suivante, indique le nom de ton CSV, puis le chemin du premier extrait et celui du second. Les vidéos n’ont pas besoin de s’appeler V1 ou V2 : c’est leur ordre dans la commande qui compte.
+1. Enregistrer le suivi au même format que `Suivi.csv`, par exemple sous le nom `Suivi_nouveau.csv`. Il faut une ligne par trame : d’abord celles du premier extrait (`video=1`), puis celles du second (`video=2`). La numérotation des trames repart à 1 pour chaque extrait. Si la position du cœur n’est pas exploitable, laisser la case correspondante vide.
+2. Installer FFmpeg si nécessaire, puis vérifier qu’il est accessible dans PowerShell avec `ffmpeg -version`. Dans la commande suivante, indiquer le nom du CSV, puis le chemin du premier extrait et celui du second. Les vidéos n’ont pas besoin de s’appeler V1 ou V2 : c’est leur ordre dans la commande qui compte.
 
 ```powershell
 python .\preparer.py .\Suivi_nouveau.csv "C:\Videos\extrait_1.mp4" "C:\Videos\extrait_2.mp4" --sortie .\donnees_nouvelles.npz
 ```
 
-Le script crée `donnees_nouvelles.npz` sans modifier `donnees.npz`. Passe ensuite à l’étape 2 en indiquant le nom de ce nouveau fichier. Cette commande construit un jeu séparé : elle n’ajoute pas automatiquement une troisième vidéo aux anciennes données.
+Le script crée `donnees_nouvelles.npz` sans modifier `donnees.npz`. On passe ensuite à l’étape 2 en utilisant `donnees_nouvelles.npz`. Cette commande construit un jeu séparé : elle n’ajoute pas automatiquement une troisième vidéo aux anciennes données.
 
 ### Étape 2 : entraîner le réseau
 
@@ -104,15 +104,15 @@ Pour réentraîner sur le jeu déjà fourni :
 python .\entrainer.py --donnees .\donnees.npz --sortie .\resultats_candidat
 ```
 
-- `--donnees` indique le fichier d’exemples que le réseau va utiliser. Si tu viens de faire l’étape 1, remplace `donnees.npz` par `donnees_nouvelles.npz`.
+- `--donnees` indique le fichier d’exemples que le réseau va utiliser. Si on utilise les exemples préparés à l’étape 1, remplacer `donnees.npz` par `donnees_nouvelles.npz` dans la commande.
 - `--sortie` indique où enregistrer le nouveau `modele_fibre.npz`. Le dossier `resultats_candidat/` permet de garder les poids actuels dans `resultats/` pour comparer les deux modèles.
 
 Dans la version actuelle, `entrainer.py` apprend avec les trames annotées de V1 avant 18 s, choisit les poids avec celles de V1 à partir de 20 s et utilise des trames de V2 pour le test. Si les nouveaux extraits ne permettent pas cette répartition, il faut adapter ce découpage dans `entrainer.py` avant de lancer l’entraînement.
 
 ### Ajouter ses propres images
 
-1. Place dans `images_entrainement/` des PNG bruts de 1920 × 1200 px, sans traits incrustés.
-2. Pour chaque image retenue, note le nom du fichier et le *y* du cœur dans l’image d’origine. Choisis des positions variées et garde des images d’une prise séparée pour le test.
+1. Placer dans `images_entrainement/` des PNG bruts de 1920 × 1200 px, sans traits incrustés.
+2. Pour chaque image retenue, noter le nom du fichier et le *y* du cœur dans l’image d’origine. Choisir des positions variées et garder des images d’une prise séparée pour le test.
 3. Avant de relancer l’entraînement, il faut convertir ces images et leurs annotations en exemples dans le fichier `.npz`, puis indiquer à `entrainer.py` quels nouveaux exemples utiliser. Le dossier `images_entrainement/` sert à rassembler les captures : le script ne le lit pas automatiquement.
 
 ## 2. Prédiction
@@ -144,23 +144,22 @@ L’origine de `y` est en haut de l’image. Avec l’option `--reference`, le r
 
 ### Utiliser le réseau en direct
 
-1. Pour la configuration actuelle avec la caméra IDS, ouvre PowerShell à la racine d’`auto-pos` et lance :
+1. Pour la configuration actuelle avec la caméra IDS, ouvrir PowerShell à la racine d’`auto-pos` et lancer :
 
    ```powershell
-   python .\main.py camera main_interface_new reseau
+   python .\main.py camera main_interface reseau
    ```
 
-2. Dans l’interface, sélectionne **Réseau** pour activer la prédiction.
+2. Dans l’interface, sélectionner **Réseau** pour activer la prédiction.
 
 | Fichier | Rôle |
 | --- | --- |
 | `Entrainement/predire.py` | Charge les poids et contient la fonction de prédiction, que le direct réutilise. |
 | `predire_temps_reel.py` | Lit la dernière trame disponible quand le réseau est activé, estime le cœur et publie le résultat. Il n’ouvre pas la caméra et ne pilote pas la platine. |
 | `reseau_to_shm_header.py` | Définit les échanges en mémoire partagée (SHM). Le réseau lit `camera_frame`, `frame_id`, `predict_active` et écrit uniquement `prediction_fibre`. |
-| `requirements-direct.txt` | Dépendances pour utiliser le modèle déjà entraîné en direct. |
 
 En direct, le réseau indique la hauteur estimée du cœur en pixels et le numéro de l’image correspondante. Il enregistre aussi les heures de capture et de calcul, si elles sont disponibles. Si le calcul ne peut pas aboutir, par exemple si l’image n’a pas les dimensions attendues, le programme indique la cause au lieu de renvoyer une position.
 
-Pour utiliser un modèle réentraîné, sauvegarde les poids actuels, ferme la session, remplace le fichier `modele_fibre.npz` et relance.
+Pour utiliser un modèle réentraîné, fermer la session, faire une copie des poids actuels, remplacer le fichier `modele_fibre.npz`, puis relancer la session.
 
 </div>
