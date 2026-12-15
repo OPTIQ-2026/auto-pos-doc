@@ -1,1 +1,5 @@
---8<-- "content/sources/filtrage/docs/etalonnage.md"
+::: etalonnage
+    options:
+      members:
+        - cliquer_deux_points
+        - main
