@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 515" role="img" aria-labelledby="titre desc">
+<title id="titre">Organisation des scripts du réseau fibre</title>
+<desc id="desc">En haut, les vidéos et Suivi.csv sont préparés en donnees.npz, qui permet à entrainer.py de produire modele_fibre.npz. En bas, predire.py et predire_temps_reel.py utilisent ces poids et le même profil. Le résultat en direct passe par le contrat de mémoire partagée.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4 0 8Z" fill="#806795"/></marker>
+<style>
+text{font-family:DejaVu Sans,Arial,sans-serif;fill:#282038}
+.mono{font-family:DejaVu Sans Mono,monospace;font-size:17px;font-weight:bold}
+.sub{font-size:13px;fill:#554765}.section{font-size:20px;font-weight:bold;fill:#633AB0}
+.path{stroke:#806795;stroke-width:2;fill:none;marker-end:url(#arrow)}
+</style></defs>
+<rect width="1050" height="515" rx="22" fill="#faf8fd"/>
+<text class="section" x="30" y="42">01 · Préparer et entraîner</text>
+<text class="section" x="30" y="235">02 · Prédire</text>
+<g fill="#eaf3fa"><rect x="30" y="65" width="172" height="83" rx="12"/><rect x="429" y="65" width="172" height="83" rx="12"/><rect x="30" y="260" width="172" height="67" rx="12"/><rect x="30" y="355" width="172" height="67" rx="12"/></g>
+<g fill="#efE6fa"><rect x="229" y="65" width="172" height="83" rx="12"/><rect x="628" y="65" width="172" height="83" rx="12"/><rect x="229" y="260" width="335" height="67" rx="12"/><rect x="229" y="355" width="335" height="67" rx="12"/><rect x="30" y="451" width="990" height="44" rx="12"/></g>
+<g fill="#e4f4eb"><rect x="827" y="65" width="193" height="83" rx="12"/><rect x="746" y="260" width="274" height="67" rx="12"/><rect x="819" y="355" width="201" height="67" rx="12"/></g>
+<rect x="586" y="355" width="211" height="67" rx="12" fill="#fbece3"/>
+<g text-anchor="middle">
+<text class="mono" x="116" y="99">Vidéos + CSV</text><text class="sub" x="116" y="124">V1, V2, Suivi.csv</text>
+<text class="mono" x="315" y="99">preparer.py</text><text class="sub" x="315" y="124">Extrait les profils</text>
+<text class="mono" x="515" y="99">donnees.npz</text><text class="sub" x="515" y="124">Profils + positions cibles</text>
+<text class="mono" x="714" y="99">entrainer.py</text><text class="sub" x="714" y="124">Apprend les poids</text>
+<text class="mono" x="923" y="99">modele_fibre.npz</text><text class="sub" x="923" y="124">Poids réutilisables</text>
+<text class="mono" x="116" y="298">PNG brut</text>
+<text class="mono" x="397" y="287">predire.py</text><text class="sub" x="397" y="310">Charge les poids et estime le cœur</text>
+<text class="mono" x="883" y="298">Position y en pixels</text>
+<text class="mono" x="116" y="381">Trame caméra</text><text class="sub" x="116" y="405">Lue en mémoire partagée</text>
+<text class="mono" x="397" y="381">predire_temps_reel.py</text><text class="sub" x="397" y="405">Réutilise le calcul de predire.py</text>
+<text x="692" y="381" style="font: bold 13px monospace">reseau_to_shm_header.py</text><text class="sub" x="692" y="405">Lit la trame, publie le résultat</text>
+<text class="mono" x="919" y="381">prediction_fibre</text><text class="sub" x="919" y="405">y, trame, horodatage, erreur</text>
+<text x="525" y="478" font-size="15"><tspan font-weight="bold">profils.py</tspan> · Prétraitement commun à la préparation des données et aux deux modes de prédiction</text>
+</g>
+<g class="path">
+<path d="M204 106H225"/><path d="M403 106H425"/><path d="M603 106H624"/><path d="M802 106H823"/>
+<path d="M204 293H225"/><path d="M566 293H742"/>
+<path d="M204 388H225"/><path d="M566 388H582"/><path d="M799 388H815"/>
+<path stroke-dasharray="5 4" d="M923 152V180H397V255"/><path stroke-dasharray="5 4" d="M630 180V339H475V351"/>
+</g>
+<text class="sub" x="594" y="170">Les deux modes chargent les mêmes poids</text>
+</svg>
