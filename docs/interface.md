@@ -10,7 +10,7 @@ icon: lucide/monitor
 
 Cette section met en valeur le dispositif développé pour assurer le positionnement automatique d'une fibre optique à partir de son observation par caméra. Il repose sur l'association d'un système d'acquisition d'images, d'un algorithme de traitement d'image, d'une platine de translation motorisée et d'un système de commande en boucle fermée.
 
-(photos/fibre_interface.png)
+![Interface de positionnement automatique](photos/fibre_interface.png)
 
 L'objectif principal est de déterminer la position transversale de la fibre dans le champ de vision de la caméra, puis de corriger son déplacement afin de faire coïncider son centre géométrique, ou celui de son cœur, avec le centre de l'image.
 
