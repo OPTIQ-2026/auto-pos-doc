@@ -27,11 +27,13 @@ nav = [
     { "Réseau" = "Reseau/reseau_fibre.md" },
     { "Limite observée" = "Reseau/limite_observee.md" },
 ] },
-  { "Interface" = "interface.md" },
-  { "Interface réseau" = [
-    { "Interface principale" = "Interface_Reseau/main_interface.md" },
-    { "Capture" = "Interface_Reseau/capture.md" },
-    { "Échanges SHM" = "Interface_Reseau/interface_to_shm_header.md" },
+  { "Interfaces" = [
+    { "Interface générale" = "interface.md" },
+    { "Interface réseau" = [
+        { "Interface principale" = "Interface_Reseau/main_interface.md" },
+        { "Capture" = "Interface_Reseau/capture.md" },
+        { "Échanges SHM" = "Interface_Reseau/interface_to_shm_header.md" },
+    ] },
 ] },
   { "Bilan" = "shm/bilan.md" },
 ]
