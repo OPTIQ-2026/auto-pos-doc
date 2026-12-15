@@ -178,4 +178,6 @@ L’origine de `y` est en haut de l’image. Avec l’option `--reference`, le r
 
 Pour utiliser un modèle réentraîné, fermer la session, faire une copie des poids actuels, remplacer le fichier `modele_fibre.npz`, puis relancer la session.
 
+[Limite observée](limite_observee.md)
+
 </div>
