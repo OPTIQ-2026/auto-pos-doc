@@ -4,6 +4,12 @@ icon: lucide/brain
 
 # Réseau de neurones pour le suivi du cœur de la fibre
 
+<style>
+.reseau-fibre-justifie p { text-align: justify; hyphens: auto; }
+</style>
+
+<div class="reseau-fibre-justifie" markdown="1">
+
 Cette documentation présente uniquement le dossier `content/sources/Reseau/` d’auto-pos. Elle explique comment le modèle a été entraîné, comment le réentraîner et comment l’utiliser sur une image ou en direct.
 
 ## Pourquoi utiliser un réseau de neurones ?
@@ -115,4 +121,8 @@ L’origine de `y` est en haut de l’image. Avec l’option `--reference`, le s
 | `reseau_to_shm_header.py` | Définit les échanges en mémoire partagée (SHM). Le réseau lit `camera_frame`, `frame_id`, `predict_active` et écrit uniquement `prediction_fibre`. |
 | `requirements-direct.txt` | Dépendances pour utiliser le modèle déjà entraîné en direct. |
 
-`prediction_fibre` contient notamment `fiber_center` en pixels, le numéro de trame, les horodatages et une éventuelle erreur. Si le nouveau modèle garde le même format de poids, le même prétraitement et la même sortie, **rien ne change côté SHM**. Pour le mettre en service, sauvegarder les poids actuels, fermer normalement la session, remplacer seulement le fichier de poids et relancer.
+En direct, le réseau indique la hauteur estimée du cœur en pixels et le numéro de l’image correspondante. Il enregistre aussi les heures de capture et de calcul, si elles sont disponibles. Si le calcul ne peut pas aboutir, par exemple si l’image n’a pas les dimensions attendues, le programme indique la cause au lieu de renvoyer une position.
+
+Pour utiliser un modèle réentraîné, sauvegarde les poids actuels, ferme la session, remplace le fichier `modele_fibre.npz` et relance.
+
+</div>
