@@ -1,3 +1,7 @@
+---
+icon: lucide/brain
+---
+
 # Réseau de neurones pour le suivi du cœur de la fibre
 
 Cette documentation présente uniquement le dossier `content/sources/Reseau/` d’auto-pos. Elle explique comment le modèle a été entraîné, comment le réentraîner et comment l’utiliser sur une image ou en direct.
