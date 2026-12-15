@@ -1,0 +1,4 @@
+.md-typeset .reseau-fibre-justifie p {
+  text-align: justify;
+  hyphens: auto;
+}
