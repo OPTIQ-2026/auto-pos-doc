@@ -18,13 +18,13 @@ Dans le temps imparti, nous avons obtenu des résultats encourageants pour un pr
 
 ## Qu’est-ce qu’un réseau de neurones ?
 
-Un réseau de neurones est un modèle composé de plusieurs couches de petites unités de calcul. Dans notre cas, deux couches de **24 puis 8 neurones** combinent **150 valeurs de luminosité** pour estimer une seule valeur : la hauteur **y** du cœur.
+Un réseau de neurones est un modèle composé de plusieurs couches de petites unités de calcul. Dans notre cas, deux couches de *24* puis *8 neurones* combinent *150* valeurs de luminosité pour estimer une seule valeur : la hauteur *y* du cœur.
 
 ### Comment le réseau repère le cœur
 
 ![Les quatre étapes : image de la fibre, profil de luminosité, réseau de neurones et position prédite.](images/schema_reseau_fibre.png)
 
-Pendant l’entraînement, le réseau apprend en comparant sa prédiction à une position de référence. Il ajuste ses **poids** pour réduire l’écart. Une fois le modèle entraîné, les poids restent fixes : le réseau les réutilise pour prédire la position du cœur sur une nouvelle image.
+Pendant l’entraînement, le réseau apprend en comparant sa prédiction à une position de référence. Il ajuste ses **poids** pour réduire l’écart. Une fois le modèle entraîné, les poids restent fixes : le réseau les réutilise pour prédire la position du cœur sur une nouvelle image. Les poids sont enregistrés dans le fichier `Entrainement/resultats/modele_fibre.npz` du dossier réseau.
 
 ## Comment les fichiers sont-ils reliés ?
 
@@ -36,16 +36,27 @@ Le lien entre les deux parcours est **`modele_fibre.npz`** : l’entraînement l
 
 ### D’où viennent les exemples ?
 
-Nous sommes partis des deux vidéos de la fibre qui nous ont été fournies. Nous en avons extrait des captures et repéré à la main, sur des images de référence, les bords supérieur et inférieur ainsi que la zone où chercher le cœur. Le suivi classique a ensuite fourni les positions candidates du cœur utilisées comme cibles dans `Suivi.csv`. Toutes les trames n’ont pas été annotées à la main.
+Notre enseignant nous a fourni une vidéo de la fibre. Nous l’avons découpée en deux extraits pour faciliter l’analyse : V1 (première partie) et V2 (seconde partie).
 
-- **Entrée du réseau :** le profil de luminosité. La caméra mesure le niveau de gris ; le code résume ces valeurs ligne par ligne et combine plusieurs bandes de l’image. À partir de l’image réduite à 960 × 600, il lisse le profil et conserve 150 valeurs dans une fenêtre fixe.
-- **Réponse à apprendre :** la coordonnée verticale du cœur, en pixels dans l’image d’origine. Le profil fournit les indices ; la position candidate donne la cible à retrouver.
+Sur une capture de référence, nous avons repéré à la main les bords supérieur et inférieur de la fibre et la zone où chercher le cœur.
+
+![Annotation manuelle de la fibre avec des flèches vers ses deux bords et la zone où chercher le cœur.](images/annotation_fibre.svg)
+
+*Exemple tiré de V2, trame 15. Le cadre vert indique la zone de recherche du cœur, pas la position exacte de son axe.*
+
+À partir de ce repère, un suivi automatique a proposé des positions du cœur sur les autres trames. `Suivi.csv` contient une ligne par trame : son numéro, son temps et, quand le suivi donne un résultat exploitable, la hauteur estimée du cœur en pixels et le bord supérieur. Si une position n’est pas trouvée, la case correspondante reste vide.
+
+**Entrée du réseau : le profil de luminosité.**  
+La caméra mesure les niveaux de gris. Le code réduit l’image à 960 × 600 px, résume la luminosité ligne par ligne dans plusieurs bandes, puis les combine. Il lisse le profil obtenu et conserve 150 valeurs dans une fenêtre fixe.
+
+**Réponse à apprendre : la hauteur du cœur dans l’image d’origine, en pixels.**  
+Le profil fournit les indices ; la position candidate indiquée dans `Suivi.csv` donne la cible à retrouver.
 
 ### Comment les poids ont-ils été appris ?
 
-**59 trames** de V1 ont servi à l’apprentissage. Le script crée aussi des variantes de ces exemples avec de petits décalages et des changements d’éclairage. **11 autres trames** de V1 servent à choisir les poids, puis **61 trames** de V2 servent à la comparaison, sans entraîner le réseau sur elles.
+**59 trames** de V1 (première partie) ont servi à l’apprentissage. Le script crée aussi des variantes de ces exemples avec de petits décalages et des changements d’éclairage. **11 autres trames** de V1 servent à choisir les poids, puis **61 trames** de V2 (seconde partie) servent à la comparaison, sans entraîner le réseau sur elles.
 
-L’**écart absolu moyen** est la moyenne des valeurs `|y_prédit − y_référence|`. Sur V2, il est de **9,1 px** pour le réseau contre **5,6 px** pour l’estimation « bord + décalage ». La référence est une position candidate issue du suivi classique : ce test ne donne pas une précision physique en µm.
+L’écart absolu moyen est la moyenne des valeurs `|y_prédit − y_référence|`. Sur V2, il est de *9,1 px* pour le réseau contre *5,6 px* pour l’estimation « bord + décalage ». La référence est une position candidate issue du suivi classique : ce test ne donne pas une précision physique en µm.
 
 ### Les fichiers d’entraînement
 
@@ -54,36 +65,41 @@ L’**écart absolu moyen** est la moyenne des valeurs `|y_prédit − y_référ
 | `01_reperes/`, `Annotation_fibre/02_test/` | Captures de V1 et V2. Dans `Annotation_fibre/`, `captures.csv` indique l’origine des images ; `Fibre_annotee/` rassemble les repères visuels et leur légende. |
 | `Suivi.csv` | Associe chaque trame à son temps et, si disponibles, à un axe candidat du cœur et à un bord supérieur. |
 | `profils.py` | Extrait le profil vertical et le normalise pour limiter l’effet de la luminosité et du contraste. |
-| `preparer.py` | Décode les deux vidéos avec FFmpeg et associe chaque profil aux données de sa trame. |
+| `preparer.py` | Lit les deux extraits vidéo avec FFmpeg. Pour chaque trame, il extrait le profil de luminosité et l’associe à la position du cœur indiquée dans `Suivi.csv`, puis enregistre le tout dans `donnees.npz`. |
 | `donnees.npz` | Contient les exemples prêts à entraîner : profils, cibles et métadonnées. |
 | `entrainer.py` | Apprend à prédire le centre du cœur et enregistre le modèle retenu. |
 | `resultats/modele_fibre.npz` | Contient les poids appris, leurs biais et les paramètres de remise à l’échelle. |
 | `resultats/Predictions.csv`, `Courbe_validation.csv`, `Resultats.json` | Prédictions par trame, évolution de l’erreur de validation et bilan final. |
-| `requirements.txt`, `README.txt` | Dépendances Python d’entraînement et notice du prototype. `__pycache__/` est généré par Python. |
 
-### Réentraîner à partir des données fournies
+### Réentraîner avec les données déjà disponibles
 
-Depuis la racine d’auto-pos, dans PowerShell :
+**Si `donnees.npz` est déjà présent, passe directement à l’entraînement.** Tu n’as besoin ni des vidéos, ni de FFmpeg, ni de lancer `preparer.py`. Une fois les dépendances du projet installées, ouvre PowerShell à la racine d’`auto-pos` :
 
 ```powershell
 cd .\content\sources\Reseau\Entrainement
-python -m pip install -r requirements.txt
 python .\entrainer.py --donnees .\donnees.npz --sortie .\resultats_candidat
 ```
 
-Le nouveau modèle est écrit dans `resultats_candidat/`, sans écraser les poids actuels. FFmpeg ne sert que si l’on doit reconstruire le jeu d’origine à partir des deux vidéos associées à `Suivi.csv` :
+Le nouveau fichier de poids est enregistré dans `resultats_candidat/modele_fibre.npz`. Celui déjà utilisé par le projet reste dans `resultats/` et n’est pas remplacé.
+
+### Reconstruire les données à partir des vidéos
+
+Cette étape sert seulement à recréer un fichier de données. Elle **n’entraîne pas** le réseau.
+
+1. Réunis les extraits V1 et V2 et le CSV qui leur correspond. Le CSV doit contenir une ligne par trame, dans l’ordre des vidéos, avec le numéro de trame et la hauteur du cœur en pixels si elle est connue. Laisse la position vide si elle n’est pas exploitable.
+2. Vérifie que FFmpeg est disponible avec `ffmpeg -version`. Dans le dossier `Entrainement/`, lance la commande ci-dessous. Remplace les chemins proposés par ceux de tes extraits : d’abord V1, ensuite V2.
 
 ```powershell
-python .\preparer.py Suivi.csv "V1.mp4" "V2.mp4" --sortie donnees_reconstruites.npz
+python .\preparer.py .\Suivi.csv "C:\chemin\V1.mp4" "C:\chemin\V2.mp4" --sortie .\donnees_reconstruites.npz
 ```
 
-Remplacer `V1.mp4` et `V2.mp4` par les chemins réels, dans le même ordre que dans le CSV.
+`preparer.py` extrait le profil de luminosité de chaque trame et y associe la position déjà notée dans le CSV. Le résultat est `donnees_reconstruites.npz` : pour l’utiliser, remplace `donnees.npz` par ce nom dans la commande d’entraînement ci-dessus.
 
 ### Ajouter ses propres images
 
-1. Créer un dossier `images_entrainement/` à côté d’`entrainer.py`. Y placer des PNG bruts de **1920 × 1200 px** sans traits incrustés.
-2. Associer à chaque image annotée son nom de fichier et le **y du cœur en pixels**, relevé sur l’image d’origine. Une image suffit pour vérifier cette préparation ; il faut plusieurs exemples différents pour réentraîner et une prise séparée pour évaluer.
-3. Intégrer ces exemples au jeu `.npz` et adapter la sélection des lots dans `entrainer.py` avant de relancer. **Il n’existe pas encore de commande qui entraîne directement depuis un dossier de PNG.** Déposer les fichiers dans le dossier ne suffit pas : le découpage actuel entraîne sur V1 seulement.
+1. Place dans `images_entrainement/` des PNG bruts de 1920 × 1200 px, sans traits incrustés.
+2. Pour chaque image retenue, note le nom du fichier et le *y* du cœur dans l’image d’origine. Choisis des positions variées et garde des images d’une prise séparée pour le test.
+3. Avant de relancer l’entraînement, il faut convertir ces images et leurs annotations en exemples dans le fichier `.npz`, puis indiquer à `entrainer.py` quels nouveaux exemples utiliser. Le dossier `images_entrainement/` sert à rassembler les captures : le script ne le lit pas automatiquement.
 
 ## 2. Prédiction
 
@@ -114,13 +130,13 @@ L’origine de `y` est en haut de l’image. Avec l’option `--reference`, le r
 
 ### Utiliser le réseau en direct
 
-Avec la caméra IDS et la configuration SHM actuelle, lance depuis la racine d’`auto-pos` :
+1. Pour la configuration actuelle avec la caméra IDS, ouvre PowerShell à la racine d’`auto-pos` et lance :
 
-```powershell
-python .\main.py camera main_interface_new reseau
-```
+   ```powershell
+   python .\main.py camera main_interface_new reseau
+   ```
 
-Dans l’interface, sélectionne **Réseau** pour activer la prédiction.
+2. Dans l’interface, sélectionne **Réseau** pour activer la prédiction.
 
 | Fichier | Rôle |
 | --- | --- |
