@@ -36,12 +36,12 @@ Cette dernière peut être résumée par le tableau suivant :
 | Dossier | Rôle | Page |
 |---|---|---|
 | `main.py` | Lance les programmes et gère la mémoire partagée | ci dessous |
-| `content/sources/shm` | Mémoire partagée entre les programmes | [SHM](shm.md) |
+| `content/sources/shm` | Mémoire partagée entre les programmes | [SHM](shm/shm_documentation.md) |
 | `content/sources/camera` | Pilote de la caméra IDS | [Caméra](camera.md) |
 | `content/sources/filtrage` | Mesure de la fibre sur l'image, étalonnage | [Filtrage](filtrage/index.md) |
 | `content/sources/Reseau` | Entraînement du réseau et estimation de la position du cœur de la fibre | [Réseau de neurones](Reseau/reseau_fibre.md) |
 | `content/sources/stepper` | Platines Zaber | [Platines](platines.md) |
-| `content/sources/interface` | Interface NiceGUI et asservissement | [Interface](interface.md) |
+| `content/sources/interface` | Interface NiceGUI et asservissement | [Interface](Interface_Reseau/main_interface.md) |
 
 ## Installation
 
