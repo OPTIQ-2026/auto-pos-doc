@@ -4,7 +4,10 @@ icon: lucide/home
 
 **URL site Documentation** : https://optiq-2026.github.io/auto-pos-doc/
 
+**Etat des objectifs :** [Bilan.md](./shm/bilan.md)
+
 # Auto positionnement d'une fibre optique
+
 
 L'expérience consiste à utiliser un laser femto pour graver, principalement dans du verre (plaquette posée ou fibre tendue), ce qui permet de modifier ses propriétés. On s'inspire de l'expérience de Xiao et al. (Opt. Lett. 47, 758, 2022). Une des étapes à réaliser est le déplacement de cette fibre via un moteur planaire (platine Zaber), et le contrôle visuel via une caméra de type IDS. 
 
@@ -26,6 +29,10 @@ Améliorations possibles :
 
 ## Organisation du code
 
+L'architecture est détailler dans [architecture.md](./shm/architecture_cible.md).
+
+Cette dernière peut être résumée par le tableau suivant :
+
 | Dossier | Rôle | Page |
 |---|---|---|
 | `main.py` | Lance les programmes et gère la mémoire partagée | ci dessous |
@@ -46,31 +53,15 @@ Pour la caméra il faut installer aussi IDS peak puis `pip install ids_peak ids_
 
 ## Lancement
 
-```bash
-python main.py interface
-```
-
-`main.py` crée la mémoire partagée, lance les programmes demandés (`camera`, `stepper`, `interface`)
+`main.py` crée la mémoire partagée, lance les programmes demandés en arguments (`camera`, `stepper`, `interface`)
 et supprime tout quand le programme s'arrête
 
 L'interface peut aussi être lancée seule : `python content/sources/interface/main_interface.py`,
 puis ouvrir <http://localhost:8080>.
 
-!!! note "Avancement"
+```bash
+python main.py interface
+```
+La descrition abouties est trouvable dans [Usage de main.py.md](./shm/main_documentation.md)
 
-    La mémoire partagée fonctionne, mais les fichiers `*_to_shm_header.py` gardent pour l'instant
-    leurs variables en local. L'interface fait donc tout dans un seul programme
-    (caméra, détection, platine)
 
-## main.py
-
-::: main
-    options:
-      show_root_heading: false
-      heading_level: 3
-      members:
-        - initialize_shm
-        - launch_program
-        - monitor
-        - stop_all
-        - cleanup_shm
