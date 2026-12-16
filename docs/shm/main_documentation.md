@@ -30,13 +30,13 @@ Le chemin caméra actuellement enregistré se trouve dans le dossier `filtrage`.
 Lancer la commande depuis le dossier racine `auto-pos/`, après installation des dépendances nécessaires :
 
 ```powershell
-python main.py camera filtrage stepper interface_reseau
+python main.py camera filtrage stepper interface
 ```
 
-Exemple pour démarrer uniquement la caméra et le filtrage :
+Exemple pour démarrer uniquement la caméra et l'interface :
 
 ```powershell
-python main.py camera filtrage
+python main.py camera interace
 ```
 
 Le programme attend au moins un identifiant. Les noms ne sont pas fournis à `argparse` comme choix prédéfinis : un nom inconnu déclenche une erreur lors du lancement, affichée par le bloc de gestion d’erreur de `main()`.
