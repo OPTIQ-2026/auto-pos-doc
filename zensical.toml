@@ -13,7 +13,7 @@ nav = [
       { "Architecture" = "shm/architecture_cible.md" },
       { "Usage de main.py" = "shm/main_documentation.md" }
     ]},
-  ]},
+  ]}, 
   { "Mémoire partagée (SHM)" = [
     {"SHM" = [
         { "SHM documentation" = "shm/shm_documentation.md" },
