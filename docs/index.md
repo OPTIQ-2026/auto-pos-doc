@@ -4,7 +4,7 @@ icon: lucide/home
 
 **URL site Documentation** : https://optiq-2026.github.io/auto-pos-doc/
 
-**Etat des objectifs :** [Bilan.md](./shm/bilan.md)
+**Etat des objectifs :** [Bilan.md](./shm/bilan.md) ***(à lire avant toute utilisation)***
 
 # Auto positionnement d'une fibre optique
 
