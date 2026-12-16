@@ -8,9 +8,10 @@ repo_name = "OPTIQ-2026/auto-pos"
 
 nav = [
   { "Accueil" = "index.md" },
-  { "Architecture prévue" = [
-        { "Architecture" = "shm/architecture_cible.md" },
-        { "Usage de main.py" = "shm/main_documentation.md" },
+  { "Architecture" = [
+        {"Architecture prévue:" = [
+          { "Architecture" = "shm/architecture_cible.md" },
+          { "Usage de main.py" = "shm/main_documentation.md" }]}
     ]},
   { "Mémoire partagée (SHM)" = [
         { "SHM documentation" = "shm/shm_documentation.md" },
