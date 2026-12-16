@@ -9,30 +9,38 @@ repo_name = "OPTIQ-2026/auto-pos"
 nav = [
   { "Accueil" = "index.md" },
   { "Architecture" = [
-    {"Architecture prévue" = [
-      { "Architecture" = "shm/architecture_cible.md" },
-      { "Usage de main.py" = "shm/main_documentation.md" }
+        {"Architecture prévue" = [
+          { "Architecture" = "shm/architecture_cible.md" },
+          { "Usage de main.py" = "shm/main_documentation.md" }]},
+
     ]},
-  ]}, 
   { "Mémoire partagée (SHM)" = [
-    {"SHM" = [
-        { "SHM documentation" = "shm/shm_documentation.md" },
-        { "SHM interface" = "shm/shm_interface.md" }
-    ]}
-]},
-  { "Caméra" = "camera.md" },
-  { "Filtrage" = [
-    "filtrage/index.md",
-    { "filtrage.py" = "filtrage/filtrage.md" },
-    { "etalonnage.py" = "filtrage/etalonnage.md" },
+        {"SHM" = [
+          { "SHM documentation" = "shm/shm_documentation.md" },
+          { "SHM interface" = "shm/shm_interface.md" }]},
+          
+    ]},
+  { "Caméra" = [
+        { "Caméra" = "camera.md" },
+    ]},
+
+  { "Traitement d’image" = [
+    { "Méthode de l’article" = [
+      { "Présentation" = "filtrage/index.md" },
+      { "filtrage.py" = "filtrage/filtrage.md" },
+      { "etalonnage.py" = "filtrage/etalonnage.md" },
+    ] },
+
+    { "Réseau de neurones" = [
+      { "Réseau" = "Reseau/reseau_fibre.md" },
+      { "Limite observée" = "Reseau/limite_observee.md" },
+    ] },
   ] },
-  { "Platines Zaber" = "platines.md" },
 
-  { "Réseau de neurones" = [
-    { "Réseau" = "Reseau/reseau_fibre.md" },
-    { "Limite observée" = "Reseau/limite_observee.md" },
-] },
-
+  { "Platines" = [
+        { "Platines Zaber" = "platines.md" },
+  ]},
+  
   { "Interfaces" = [
     { "Interface générale" = "interface.md" },
     { "Interface réseau" = [
