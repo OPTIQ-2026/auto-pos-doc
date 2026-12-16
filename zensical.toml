@@ -17,7 +17,7 @@ nav = [
   { "Mémoire partagée (SHM)" = [
         {"SHM" = [
           { "SHM documentation" = "shm/shm_documentation.md" },
-          { "SHM interface" = "shm/shm_interface.md" },]},
+          { "SHM interface" = "shm/shm_interface.md" }]},
         {""}
     ]},
   { "Caméra" = "camera.md" },
