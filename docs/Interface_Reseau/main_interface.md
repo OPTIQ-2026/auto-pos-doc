@@ -12,6 +12,8 @@ Cette section présente l'interface graphique développée pour assurer le posit
 
 Le dispositif repose sur l'association d'un système d'acquisition d'images, d'algorithmes de traitement d'image, d'une platine de translation motorisée et d'un système de commande en boucle fermée.
 
+![Interface de positionnement automatique](../photos/fibre_interface.png)
+
 L'objectif principal est de déterminer la position transversale de la fibre dans le champ de vision de la caméra, puis de corriger son déplacement afin de faire coïncider son centre avec le centre de l'image.
 
 L'interface graphique est développée en Python avec la bibliothèque NiceGUI. Elle permet de centraliser les commandes et les mesures des différents programmes du projet.

@@ -3,6 +3,7 @@
 - **Projet :** `auto-pos` - Master OPTIQ
 - **État du livrable :** prototype expérimental, avec des fonctions partiellement opérationnelles
 - **Périmètre :** architecture, contrats inter-modules, processus de développement et état du code livré
+- **Auteur :** Emilien Lecron--Devauchelle
 
 ## 1. Architecture prévue et critères d’évaluation
 

@@ -3,6 +3,7 @@
 - **Projet :** `auto-pos` - Master OPTIQ
 - **Périmètre :** adaptateurs `*_to_shm_header.py` et leur utilisation par les modules
 - **Référence de conception :** [shm-framework](https://github.com/EmilienL-D/shm-framework)
+- **Auteur :** Emilien Lecron--Devauchelle
 
 Ce document précise le rôle de l’interface entre un programme métier et `shm_manager.py`. Il décrit à la fois le modèle de la template et l’état des adaptateurs présents dans le projet. Ces deux éléments ne sont pas strictement identiques.
 

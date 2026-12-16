@@ -3,6 +3,7 @@
 - **Projet :** `auto-pos` - Master OPTIQ
 - **Périmètre décrit :** `content/sources/shm/` et adaptateurs `*_to_shm_header.py`
 - **Référence :** contenu de l’archive `projet.zip` fournie avec le projet.
+- **Auteur :** Emilien Lecron--Devauchelle
 
 ## 1. Rôle et limites
 

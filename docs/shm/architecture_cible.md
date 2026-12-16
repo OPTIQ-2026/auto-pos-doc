@@ -3,7 +3,8 @@
 - **Projet :** `auto-pos` - Master OPTIQ
 - **Nature du document :** description de l’architecture visée au démarrage
 - **Important :** cette architecture décrit la cible fonctionnelle, pas la garantie que tous ses éléments sont présents ou validés dans le dépôt livré.
-
+- **Auteur :** Emilien Lecron--Devauchelle
+  
 ## 1. Objectif architectural
 
 Le système est organisé en cinq programmes Python indépendants : l’interface, l’acquisition caméra, le contrôle des platines, le filtrage et la prédiction. Chaque programme porte une responsabilité fonctionnelle et communique avec les autres au moyen d’un contrat de variables défini dans `SHARED_VARIABLES`.
