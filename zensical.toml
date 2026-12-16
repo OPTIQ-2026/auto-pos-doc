@@ -43,12 +43,15 @@ nav = [
   
   { "Interfaces" = [
     { "Interface réseau" = [
-        { "Interface principale" = "Interface_Reseau/main_interface.md" },
-        { "Capture" = "Interface_Reseau/capture.md" },
-        { "Échanges SHM" = "Interface_Reseau/interface_to_shm_header.md" },
+        { "Interface principale" = "Interface/main_interface.md" },
+        { "Capture" = "Interface/capture.md" },
+        { "Échanges SHM" = "Interface/interface_to_shm_header.md" },
     ] },
 ] },
 
+  { "API du code" = "api.md" },
+
+  { "Organisation" = "organisation.md" },
   { "Bilan" = "shm/bilan.md" },
 ]
 
@@ -164,6 +167,8 @@ paths = [
   "../auto-pos/content/sources/camera",
   "../auto-pos/content/sources/filtrage",
   "../auto-pos/content/sources/interface",
+  "../auto-pos/content/sources/stepper",
+  "../auto-pos/content/sources/Reseau",
 ]
 
 [project.plugins.mkdocstrings.handlers.python.options]

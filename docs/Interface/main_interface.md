@@ -101,10 +101,10 @@ Pour une utilisation directe de la caméra IDS, il est nécessaire d'installer I
 
 ### 3.2. Lancement
 
-Depuis la racine du projet, la commande indiquée dans `main_interface.py` est :
+Depuis la racine du projet, la commande est :
 
 ```bash
-python main.py camera filtrage reseau stepper interface_reseau
+python main.py camera filtrage reseau stepper interface
 ```
 
 Une fois les programmes lancés, ouvrir un navigateur à l'adresse suivante :
