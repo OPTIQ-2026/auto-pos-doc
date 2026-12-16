@@ -50,7 +50,7 @@ Le programme attend au moins un identifiant. Les noms ne sont pas fournis à `ar
 5. `monitor()` vérifie périodiquement les processus. Dès qu’un processus se termine, quel que soit son code de sortie, la surveillance s’arrête.
 6. Le bloc `finally` appelle `stop_all()`, puis `cleanup_shm()`.
 
-## 5. Arrêt et gestion des erreurs
+## 5. Arrêt et gestion des erreurs 
 
 - `CTRL+C` interrompt la surveillance et déclenche l’arrêt des processus enfants.
 - `stop_all()` envoie d’abord une demande de terminaison à chaque processus encore actif. Après cinq secondes, un processus toujours actif est arrêté de force.
