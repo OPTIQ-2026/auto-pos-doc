@@ -26,18 +26,6 @@ Les images sont des tableaux numpy en **niveaux de gris** (`uint8`, de 0 à 255)
 | Images fournies | Niveaux de gris 8 bits |
 | Bibliothèque | IDS peak (`ids_peak`, `ids_peak_ipl`) |
 
-## Installation
-
-1. Installer le logiciel **IDS peak** (site d'IDS). Il contient le pilote de la caméra et *IDS peak Cockpit*.
-2. Installer les bibliothèques Python :
-
-```bash
-pip install numpy opencv-python ids_peak ids_peak_ipl
-```
-
-Attention : "Fermer IDS peak Cockpit"
-    Un seul programme à la fois peut utiliser la caméra : il faut fermer IDS peak Cockpit avant de lancer un programme Python.
-
 ## Réglages
 
 | Réglage | Méthode | Attribut | Plage mesurée sur notre caméra | Effet |
