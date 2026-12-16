@@ -17,12 +17,11 @@ nav = [
     {""}
   ]},
   { "Mémoire partagée (SHM)" = [
-    { "icon" = "lucide/database" },
-    {"SHM" = [
-        { "SHM documentation" = "shm/shm_documentation.md" },
-        { "SHM interface" = "shm/shm_interface.md" }
-    ]}
-  ]},
+        {"SHM" = [
+          { "SHM documentation" = "shm/shm_documentation.md" },
+          { "SHM interface" = "shm/shm_interface.md" }]},
+        {""}
+    ]},
   { "Caméra" = "camera.md" },
   { "Filtrage" = [
     "filtrage/index.md",
