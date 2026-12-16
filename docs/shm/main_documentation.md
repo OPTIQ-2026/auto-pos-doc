@@ -21,8 +21,12 @@ L’indépendance des processus est donc assurée au niveau du lancement. Elle n
 | `filtrage` | `content/sources/filtrage/main_filtrage.py` | — |
 | `reseau` | `content/sources/Reseau/predire_temps_reel.py` | — |
 | `stepper` | `content/sources/stepper/main_stepper.py` | — |
+<<<<<<< HEAD
 | `interface_reseau` | `content/sources/interface_reseau/main_interface.py` | — |
 
+=======
+| `interface` | `content/sources/interface/main_interface.py` | — |
+>>>>>>> 4767db8585d8d58c75dd6c0bbc7add34bfd09d00
 
 Le chemin caméra actuellement enregistré se trouve dans le dossier `filtrage`. Le choix du script `interface` ou d’une de ses variantes n’est pas automatique : il faut fournir l’identifiant correspondant.
 
