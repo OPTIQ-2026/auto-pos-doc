@@ -41,7 +41,7 @@ Le présent bilan compare ce cadre aux livrables et au code disponible. Il disti
 
 ## 4. Organisation du code et maintenabilité
 
-Les points d’entrée de l’interface représentent environ 1 100 à 1 230 lignes (`interface/main_interface.py` : 1 132; `interface_reseau/main_interface.py` : 1 231). `stepper/main_stepper.py` en compte 527. Ces fichiers regroupent plusieurs responsabilités : logique métier, interactions SHM, interface graphique, conversions d’images, accès au matériel, simulation ou journalisation.
+Les points d’entrée de l’interface représentent environ 1 100 à 1 230 lignes (`interface/main_interface.py` : 1 132. `stepper/main_stepper.py` en compte 527. Ces fichiers regroupent plusieurs responsabilités : logique métier, interactions SHM, interface graphique, conversions d’images, accès au matériel, simulation ou journalisation.
 
 Quelques éléments concrets illustrent les coûts de cette organisation :
 
