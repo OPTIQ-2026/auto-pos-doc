@@ -6,7 +6,7 @@ icon: lucide/triangle-alert
 
 <div class="reseau-fibre-justifie" markdown="1">
 
-**Quand la fibre se déplace, la prédiction du réseau peut rester presque fixe.** On le voit sur deux trames de la vidéo brute du 15 décembre.
+**Quand la fibre se déplace, la prédiction du réseau peut rester presque fixe.** On le voit sur deux trames de la vidéo brute enregistré le 15 décembre.
 
 ![À 14,6 s et 24,6 s, le milieu des bords passe d’environ 240 à 350 px et la prédiction de 292,95 à 296,03 px.](images/limite_trames.png)
 
@@ -32,9 +32,8 @@ On suit mieux la fibre, mais on ne distingue pas assez bien son cœur pour l’a
 
 ## Comment poursuivre
 
-1. **Ne rien remplacer dans le direct.** Avec les vidéos actuelles, s’en tenir au suivi géométrique. Garder le recentrage dans un script séparé et conserver l’échelle de sortie du modèle.
-2. **Si des trames où le cœur est visible deviennent disponibles**, l’annoter à plusieurs hauteurs sans afficher les prédictions. Écarter les cas ambigus.
-3. **Réserver des blocs entiers** avant l’entraînement et, si possible, une prise indépendante.
-4. **Comparer le réseau initial, le repère « bord + décalage » et le candidat** aux mêmes annotations indépendantes. Estimer le décalage sur le lot d’entraînement. N’adopter le candidat que si le gain sur les deux autres méthodes dépasse l’incertitude d’annotation et se confirme sur les passages réservés.
+Lobjectif est de pouvoir entrainer le reseau directement sur le banc reel avec des deplacements connus. 
+
+Avec des bons entrainements on pourra demandé au reseau de detecter le coeur de n'importe quelle fibre. 
 
 </div>
