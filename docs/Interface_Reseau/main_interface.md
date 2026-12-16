@@ -12,8 +12,6 @@ Cette section présente l'interface graphique développée pour assurer le posit
 
 Le dispositif repose sur l'association d'un système d'acquisition d'images, d'algorithmes de traitement d'image, d'une platine de translation motorisée et d'un système de commande en boucle fermée.
 
-![Interface de positionnement automatique](../photos/fibre_interface.png)
-
 L'objectif principal est de déterminer la position transversale de la fibre dans le champ de vision de la caméra, puis de corriger son déplacement afin de faire coïncider son centre avec le centre de l'image.
 
 L'interface graphique est développée en Python avec la bibliothèque NiceGUI. Elle permet de centraliser les commandes et les mesures des différents programmes du projet.
@@ -45,7 +43,7 @@ L'interface permet également d'observer les déplacements du cœur de la fibre 
 Les deux modules complémentaires de l'interface sont détaillés dans les pages suivantes :
 
 - [Capture et enregistrement](capture.md)
-- [Communication avec la mémoire partagée](interface_shm.md)
+- [Communication avec la mémoire partagée](interface_to_shm_header.md)
 
 ### 2.2. Classes principales
 
@@ -81,7 +79,7 @@ L'interface n'ouvre donc pas directement la caméra et la platine lorsque la sou
 
 Elle effectue également son propre traitement par profil pour construire la vue annotée et afficher les mesures géométriques.
 
-Les variables échangées sont détaillées dans la page [Communication avec la mémoire partagée](interface_shm.md).
+Les variables échangées sont détaillées dans la page [Communication avec la mémoire partagée](interface_to_shm_header.md).
 
 ---
 
@@ -109,7 +107,7 @@ python main.py camera filtrage reseau stepper interface_reseau
 
 Une fois les programmes lancés, ouvrir un navigateur à l'adresse suivante :
 
-<http://localhost:8080>
+`http://localhost:8080`
 
 Le serveur NiceGUI utilise par défaut le port 8080.
 
@@ -149,11 +147,11 @@ STAGE_AXIS = 0
 | `STAGE_PORT` | Port série de la platine réelle en commande directe. |
 | `STAGE_AXIS` | Indice du dispositif Zaber sélectionné en commande directe. |
 
-!!! note "Configuration SHM"
+**Configuration SHM**
 
-    Lorsque `SOURCE = "shm"`, le programme utilise automatiquement les classes `CameraShm` et `StageShm`.
+Lorsque `SOURCE = "shm"`, le programme utilise automatiquement les classes `CameraShm` et `StageShm`.
 
-    Les paramètres `USE_STAGE`, `STAGE_PORT` et `STAGE_AXIS` ne déterminent alors pas la configuration matérielle utilisée par l'interface.
+Les paramètres `USE_STAGE`, `STAGE_PORT` et `STAGE_AXIS` ne déterminent alors pas la configuration matérielle utilisée par l'interface.
 
 ### 4.2. Modes d'acquisition
 
@@ -300,11 +298,11 @@ La position prédite doit également être finie et comprise dans les dimensions
 
 Lorsqu'aucune prédiction exploitable n'est disponible, un message d'état est affiché.
 
-!!! note "Prédiction sur une image importée"
+**Prédiction sur une image importée**
 
-    Pour utiliser le réseau de neurones sur une image importée, l'acquisition du programme caméra doit être arrêtée.
+Pour utiliser le réseau de neurones sur une image importée, l'acquisition du programme caméra doit être arrêtée.
 
-    Cette précaution évite que les images de la caméra et l'image importée soient publiées simultanément dans la mémoire partagée.
+Cette précaution évite que les images de la caméra et l'image importée soient publiées simultanément dans la mémoire partagée.
 
 ### 5.4. Mise à zéro du cœur
 
@@ -360,8 +358,6 @@ Ces plages correspondent aux valeurs définies dans l'interface graphique et non
 Un réglage est désactivé lorsque la source sélectionnée ne fournit pas la méthode correspondante.
 
 En particulier, le réglage du contraste n'est pas pris en charge par la classe `CameraShm` dans la version actuelle.
-
-Pour les caractéristiques de la caméra, voir [Caméra](../camera.md).
 
 ### 6.2. Panneau central : visualisation et mesures
 
