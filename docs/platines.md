@@ -14,4 +14,4 @@ entre 2 et 20 mm, règle la vitesse à 0,5 mm/s puis les envoie à une position 
 --8<-- "content/sources/stepper/platine zaber test 1.py"
 ```
 
-Dans l'interface, c'est la classe [`Stage`](interface.md#41-protection-mecanique) qui pilote la platine.
+Dans l'interface, c'est la classe [`Stage`](Interface_Reseau/main_interface.md#101-protection-mecanique) qui pilote la platine.
